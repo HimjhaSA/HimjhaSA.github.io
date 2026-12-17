@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("hj-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 /* Layout idea: bright, friendly profile site. Gradient header band on every page, white cards, dark "screens" for the video walkthroughs. */
 :root{--bg:#f5f8fc;--surface:#ffffff;--surface2:#eef4fa;--line:#dbe5f0;--ink:#12263a;--muted:#4f6377;--accent:#0b7a91;--accent2:#0e9fb8;--amber:#f59e0b;--green:#16a37a;--red:#ef4444;--band1:#0f2d4a;--band2:#0b7a91;
@@ -218,12 +219,59 @@ footer{background:linear-gradient(135deg,rgba(5,11,23,.9),rgba(12,31,69,.9));bor
 
 @media(max-width:1240px){.sys{display:none}}
 .ico{background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(129,140,248,.2))!important;box-shadow:0 0 16px rgba(34,211,238,.25)}.ico svg{stroke:#7be7f7!important}
+
+/* ---- theme toggle ---- */
+.tgl{font:600 12.5px var(--mono);color:var(--ink);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.45);border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.tgl:hover{box-shadow:0 0 14px rgba(34,211,238,.4)}
+html[data-theme=light]{--bg:#f4f8fc;--surface:#fff;--surface2:#eef4fa;--line:#dbe5f0;--ink:#12263a;--muted:#4f6377;--accent:#0b7a91;--accent2:#4f5bd5;--amber:#f59e0b;--green:#0d7a58;--band1:#0f2d4a;--band2:#0b7a91}
+html[data-theme=light] body{background:var(--bg);color:var(--ink)}
+html[data-theme=light] #net{opacity:.16}
+html[data-theme=light] .top{background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(15,45,74,.06)}
+html[data-theme=light] .brand{color:var(--ink)}
+html[data-theme=light] .brand i{color:#fff;box-shadow:none}
+html[data-theme=light] .nav a:hover{color:var(--ink);background:#eef4fa}
+html[data-theme=light] .nav a[aria-current="page"]{color:#fff;background:var(--accent);box-shadow:none}
+html[data-theme=light] .hire,html[data-theme=light] .btn.amber,html[data-theme=light] .band .btn.amber,html[data-theme=light] footer .btn.amber{background:var(--amber);color:#2b1a00;box-shadow:none}
+html[data-theme=light] .tgl{background:#eef4fa;color:var(--ink);border-color:var(--line)}
+html[data-theme=light] .rail i{box-shadow:none}
+html[data-theme=light] .band{background:linear-gradient(135deg,#0f2d4a 0%,#0b7a91 100%);border-bottom:0}
+html[data-theme=light] .band::before{background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px)}
+html[data-theme=light] .band::after{background:rgba(255,255,255,.08);filter:none;width:260px;height:260px;right:-60px;top:-60px}
+html[data-theme=light] .band h1{text-shadow:none}html[data-theme=light] .role{color:#ffd88a}html[data-theme=light] .band h1 em{color:#ffd88a;text-shadow:none}
+html[data-theme=light] .btn{background:#fff;color:var(--ink);border-color:var(--line)}html[data-theme=light] .btn:hover{border-color:var(--accent);color:var(--accent);box-shadow:none}
+html[data-theme=light] .btn.primary{background:var(--accent);color:#fff}html[data-theme=light] .btn.primary:hover{color:#fff;box-shadow:none}
+html[data-theme=light] .band .btn,html[data-theme=light] footer .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff}
+html[data-theme=light] .qv{background:#fff;border:0;box-shadow:0 18px 40px rgba(0,0,0,.22);backdrop-filter:none}html[data-theme=light] .qv::after{display:none}
+html[data-theme=light] .avatar{color:#fff;box-shadow:none}
+html[data-theme=light] .badge{background:#e5f8f0;border-color:transparent}
+html[data-theme=light] .stat,html[data-theme=light] .card,html[data-theme=light] .job,html[data-theme=light] .layer,html[data-theme=light] .jpanel,html[data-theme=light] .player,html[data-theme=light] .tw,html[data-theme=light] .steps li{background:#fff;border-color:var(--line);box-shadow:0 1px 2px rgba(15,45,74,.05)}
+html[data-theme=light] .jpanel{box-shadow:0 10px 28px rgba(15,45,74,.08)}
+html[data-theme=light] a.card:hover{box-shadow:0 10px 24px rgba(11,122,145,.14)}
+html[data-theme=light] ul.clean,html[data-theme=light] .jpanel li{color:#2e4559}
+html[data-theme=light] .tag,html[data-theme=light] a.chip,html[data-theme=light] .chip{background:#e6f6fa;border-color:#bfe3ec;color:#0b5a6b}
+html[data-theme=light] a.chip:hover{background:var(--accent);color:#fff;box-shadow:none}
+html[data-theme=light] a.chip.go{background:var(--amber);color:#1f1300}html[data-theme=light] a.chip.go:hover{color:#fff;box-shadow:none}
+html[data-theme=light] .jrow::before{box-shadow:none;opacity:.55}
+html[data-theme=light] .jn .dot{background:#fff;box-shadow:0 4px 14px rgba(11,122,145,.18)}
+html[data-theme=light] .jn[aria-selected=true] .dot{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 0 0 6px rgba(245,158,11,.2)}
+html[data-theme=light] .steps li::before{color:#fff;box-shadow:none}
+html[data-theme=light] .note{background:#fff8e8;color:#4a3a14}
+html[data-theme=light] th{background:#eef4fa!important;color:#24445f}html[data-theme=light] td{color:#2e4559}
+html[data-theme=light] .ico{background:linear-gradient(135deg,#dff3f7,#fff3d6)!important;box-shadow:none}html[data-theme=light] .ico svg{stroke:var(--accent)!important}
+html[data-theme=light] .player{box-shadow:0 12px 30px rgba(15,45,74,.1)}
+html[data-theme=light] .ctl button{background:#fff;color:var(--ink);border-color:var(--line)}html[data-theme=light] .ctl button:hover{color:var(--accent)}
+html[data-theme=light] .ctl .pl{background:var(--accent);color:#fff}
+html[data-theme=light] .seg button{background:#d4e0ea;box-shadow:none}html[data-theme=light] .seg button.on{background:var(--amber)}html[data-theme=light] .seg button.done{background:var(--accent2)}
+html[data-theme=light] .stat{box-shadow:0 8px 22px rgba(15,45,74,.09)}
+html[data-theme=light] footer{background:linear-gradient(135deg,#0f2d4a,#0a5a6c);box-shadow:none;border-top:0}
+html[data-theme=light] a{color:var(--accent)}html[data-theme=light] .sys{color:var(--green)}html[data-theme=light] .sys i{box-shadow:none}
+@media print{.top,.rail,#net,.player .ctl,.next{display:none!important}}
 </style>
 </head>
 <body>
 <div class="rail" aria-hidden="true"><i></i></div>
 <canvas id="net" aria-hidden="true"></canvas>
-<header class="top"><div class="wrap"><a class="brand" href="#home"><i>HJ</i>Himanshu Jha</a><nav class="nav" aria-label="Pages"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#openstack">OpenStack</a><a href="#dc-dr">DC-DR</a><a href="#data-pipelines">Data pipelines</a><a href="#azure-devops">Azure and DevOps</a><a href="#skills">Skills</a></nav><span class="sys"><i></i>SYS ONLINE</span><a class="hire" href="#contact">Hire me</a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#home"><i>HJ</i>Himanshu Jha</a><nav class="nav" aria-label="Pages"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#openstack">OpenStack</a><a href="#dc-dr">DC-DR</a><a href="#data-pipelines">Data pipelines</a><a href="#azure-devops">Azure and DevOps</a><a href="#skills">Skills</a></nav><span class="sys"><i></i>SYS ONLINE</span><button class="tgl" id="tgl" type="button">Light</button><a class="hire" href="#contact">Hire me</a></div></header>
 <main><section class="page" id="p-home">
 <div class="band"><div class="wrap herogrid"><div>
 <div class="role">Sr. Solution Architect | Sr. Forward Deployment Engineer</div>
@@ -436,6 +484,15 @@ for(var i=0;i<N.length;i++){var a=N[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*
  x.fillStyle='rgba(34,211,238,.8)';x.beginPath();x.arc(a.x,a.y,1.6,0,6.3);x.fill();
  for(var j=i+1;j<N.length;j++){var b=N[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;if(d<19000){x.strokeStyle='rgba(129,140,248,'+(0.45*(1-d/19000))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
 requestAnimationFrame(f)}f();
+})();
+
+(function(){
+var root=document.documentElement,b=document.getElementById('tgl');if(!b)return;
+function label(){var l=root.getAttribute('data-theme')==='light';b.textContent=l?'Dark':'Light';b.setAttribute('aria-label',l?'Switch to dark theme':'Switch to light theme')}
+b.onclick=function(){var n=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',n);try{localStorage.setItem('hj-theme',n)}catch(e){}label()};
+var prev=null;addEventListener('beforeprint',function(){prev=root.getAttribute('data-theme');root.setAttribute('data-theme','light')});
+addEventListener('afterprint',function(){if(prev)root.setAttribute('data-theme',prev);else root.removeAttribute('data-theme');label()});
+label();
 })();
 </script>
 </body>
