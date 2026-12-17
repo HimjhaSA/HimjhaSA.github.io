@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Personal portfolio website of a cloud solution architect, with ten pages: home, about, experience, projects, OpenStack, DC-DR, data pipelines, Azure and DevOps, skills and contact. Includes animated walkthroughs of an OpenStack deployment, a disaster-recovery failover and a Kafka change-data-capture pipeline. Dark network-blueprint look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: bright, friendly profile site. Gradient header band on every page, white cards, dark "screens" for the video walkthroughs. */
 :root{--bg:#f5f8fc;--surface:#ffffff;--surface2:#eef4fa;--line:#dbe5f0;--ink:#12263a;--muted:#4f6377;--accent:#0b7a91;--accent2:#0e9fb8;--amber:#f59e0b;--green:#16a37a;--red:#ef4444;--band1:#0f2d4a;--band2:#0b7a91;
@@ -149,11 +149,81 @@ a.card::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;b
 a.card{position:relative;overflow:hidden}a.card:hover::before{opacity:1}
 .stat b{background:linear-gradient(135deg,var(--accent),#0a4a63);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:760px){.jrow{grid-template-columns:repeat(2,1fr);row-gap:20px}.jrow::before{display:none}.layer{grid-template-columns:1fr}}
+
+/* ---- v4: robotic / AI theme (dark, neon, neural network) ---- */
+:root{--bg:#050b17;--surface:#0b1527;--surface2:#10203a;--line:#1a3150;--ink:#e8f3ff;--muted:#93acc9;--accent:#22d3ee;--accent2:#818cf8;--amber:#c4f542;--green:#34f5c5;--band1:#050b17;--band2:#0c1f45;--tech:'Orbitron','Sora',system-ui,sans-serif}
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(129,140,248,.16),transparent 60%),radial-gradient(800px 500px at -5% 30%,rgba(34,211,238,.10),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink)}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+main,footer{position:relative;z-index:1}
+.top{background:rgba(5,11,23,.82);border-bottom:1px solid var(--line);box-shadow:0 0 28px rgba(34,211,238,.10)}
+.brand{color:var(--ink);font-family:var(--tech);font-size:16px;letter-spacing:.04em}
+.brand i{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101f;box-shadow:0 0 14px rgba(34,211,238,.55)}
+.nav a{color:var(--muted)}.nav a:hover{color:var(--ink);background:rgba(34,211,238,.08)}
+.nav a[aria-current="page"]{color:#aef3ff;background:rgba(34,211,238,.14);box-shadow:inset 0 0 0 1px rgba(34,211,238,.55),0 0 14px rgba(34,211,238,.25)}
+.hire{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#04101f;box-shadow:0 0 18px rgba(34,211,238,.4)}
+.sys{display:flex;align-items:center;gap:7px;font:600 11px var(--mono);color:var(--green);letter-spacing:.08em;white-space:nowrap}
+.sys i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media(max-width:900px){.sys{display:none}}
+.rail i{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--amber));box-shadow:0 0 12px var(--accent)}
+.band{background:linear-gradient(135deg,rgba(5,11,23,.55),rgba(12,31,69,.55));border-bottom:1px solid var(--line)}
+.band::before{background-image:linear-gradient(rgba(34,211,238,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.10) 1px,transparent 1px)}
+.band::after{width:340px;height:340px;right:-80px;top:-110px;background:radial-gradient(circle,rgba(129,140,248,.45),rgba(34,211,238,.12) 55%,transparent 70%);filter:blur(4px)}
+.band .eyebrow{color:#7cf0ff;border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.08)}
+.band h1{color:#fff;text-shadow:0 0 28px rgba(34,211,238,.25)}.band .lede{color:#c3d7ee}
+.role{color:var(--green)}.role::before{content:"> ";color:var(--accent)}
+.band h1 em{color:var(--amber);text-shadow:0 0 22px rgba(196,245,66,.55)}
+.btn{background:rgba(16,32,58,.7);color:var(--ink);border-color:var(--line)}.btn:hover{border-color:var(--accent);color:#aef3ff;box-shadow:0 0 16px rgba(34,211,238,.3)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));border-color:transparent;color:#04101f}.btn.primary:hover{color:#04101f;box-shadow:0 0 22px rgba(34,211,238,.55)}
+.btn.amber,.band .btn.amber,footer .btn.amber{background:linear-gradient(90deg,var(--accent),var(--accent2));border-color:transparent;color:#04101f;box-shadow:0 0 18px rgba(34,211,238,.35)}
+.band .btn,footer .btn{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.4);color:#d6f7ff}
+.qv{background:rgba(11,21,39,.82);color:var(--ink);border:1px solid rgba(34,211,238,.45);box-shadow:0 0 0 1px rgba(129,140,248,.25),0 0 40px rgba(34,211,238,.22);position:relative;overflow:hidden;backdrop-filter:blur(6px)}
+.qv::after{content:"";position:absolute;left:0;right:0;height:60px;top:-60px;background:linear-gradient(180deg,transparent,rgba(34,211,238,.18),transparent);animation:scan 4.5s linear infinite;pointer-events:none}
+@keyframes scan{to{top:110%}}
+.qv .n{color:var(--ink)}.avatar{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101f;box-shadow:0 0 18px rgba(34,211,238,.5);font-family:var(--tech)}
+.badge{background:rgba(52,245,197,.12);color:var(--green);border:1px solid rgba(52,245,197,.35)}
+.stat,.card,.job,.layer,.jpanel,.player,.tw{background:linear-gradient(160deg,rgba(16,32,58,.85),rgba(11,21,39,.9));border-color:var(--line)}
+.stat{box-shadow:0 0 22px rgba(34,211,238,.08)}
+.stat b{font-family:var(--tech);background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{box-shadow:0 0 0 1px rgba(34,211,238,.04)}
+a.card:hover{border-color:var(--accent);box-shadow:0 0 28px rgba(34,211,238,.25),inset 0 0 24px rgba(34,211,238,.05)}
+a.card::before{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--amber))}
+.card p,.stat span,.job .meta,.jpanel .when{color:var(--muted)}
+h2.sec{color:var(--accent)}h2.sec::before{color:var(--amber)}
+ul.clean,.jpanel li{color:#b9cde4}
+.tag{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.28);color:#8defff}
+a.chip,.chip{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.32);color:#8defff}
+a.chip:hover{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#04101f;border-color:transparent;box-shadow:0 0 18px rgba(34,211,238,.5)}
+a.chip.go{background:linear-gradient(90deg,var(--amber),#86efac);border-color:transparent;color:#0b1a00}a.chip.go:hover{color:#0b1a00;box-shadow:0 0 18px rgba(196,245,66,.55)}
+.jrow::before{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--amber));opacity:.8;box-shadow:0 0 12px rgba(34,211,238,.6)}
+.jn .dot{background:var(--surface);border-color:var(--accent);color:var(--accent);box-shadow:0 0 16px rgba(34,211,238,.35);font-family:var(--tech)}
+.jn[aria-selected=true] .dot{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101f;border-color:var(--amber);box-shadow:0 0 0 6px rgba(196,245,66,.16),0 0 26px rgba(34,211,238,.6)}
+.jn b{color:var(--ink)}
+.jpanel{border-left:4px solid var(--accent);box-shadow:0 0 30px rgba(34,211,238,.12)}.jpanel .jstage{color:var(--amber)}
+.layer h4 i{color:var(--amber)}
+.steps li{background:linear-gradient(160deg,rgba(16,32,58,.85),rgba(11,21,39,.9));border-color:var(--line)}
+.steps li::before{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101f;box-shadow:0 0 14px rgba(34,211,238,.5)}
+.job::before{background:var(--amber);box-shadow:0 0 12px var(--amber)}.tl::before{background:linear-gradient(180deg,var(--accent),var(--accent2));box-shadow:0 0 10px var(--accent)}
+.note{background:rgba(196,245,66,.07);border-left-color:var(--amber);color:#d5e8a6}
+th{background:rgba(34,211,238,.08)!important;color:#9eefff}td{border-color:var(--line)!important;color:#c3d6ec}
+.term{border-color:rgba(34,211,238,.4);box-shadow:0 0 34px rgba(34,211,238,.18)}.term .k{color:var(--amber)}
+.player{box-shadow:0 0 34px rgba(34,211,238,.14)}.pbar{background:#07101f;border-bottom:1px solid var(--line)}.stage{background:#040a14}
+.cap,.ctl{background:transparent}.cap h4{color:var(--ink)}.cap p{color:var(--muted)}
+.ctl button{background:rgba(16,32,58,.8);color:var(--ink);border-color:var(--line)}.ctl button:hover{border-color:var(--accent);color:#aef3ff}
+.ctl .pl{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#04101f;border-color:transparent}
+.seg button{background:#1a3150}.seg button.on{background:var(--amber);box-shadow:0 0 8px var(--amber)}.seg button.done{background:var(--accent)}
+footer{background:linear-gradient(135deg,rgba(5,11,23,.9),rgba(12,31,69,.9));border-top:1px solid var(--line);box-shadow:0 -10px 40px rgba(34,211,238,.08)}
+.muted{color:var(--muted)}a{color:#7be7f7}
+::selection{background:rgba(34,211,238,.35)}
+
+@media(max-width:1240px){.sys{display:none}}
+.ico{background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(129,140,248,.2))!important;box-shadow:0 0 16px rgba(34,211,238,.25)}.ico svg{stroke:#7be7f7!important}
 </style>
 </head>
 <body>
 <div class="rail" aria-hidden="true"><i></i></div>
-<header class="top"><div class="wrap"><a class="brand" href="#home"><i>HJ</i>Himanshu Jha</a><nav class="nav" aria-label="Pages"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#openstack">OpenStack</a><a href="#dc-dr">DC-DR</a><a href="#data-pipelines">Data pipelines</a><a href="#azure-devops">Azure and DevOps</a><a href="#skills">Skills</a></nav><a class="hire" href="#contact">Hire me</a></div></header>
+<canvas id="net" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap"><a class="brand" href="#home"><i>HJ</i>Himanshu Jha</a><nav class="nav" aria-label="Pages"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#openstack">OpenStack</a><a href="#dc-dr">DC-DR</a><a href="#data-pipelines">Data pipelines</a><a href="#azure-devops">Azure and DevOps</a><a href="#skills">Skills</a></nav><span class="sys"><i></i>SYS ONLINE</span><a class="hire" href="#contact">Hire me</a></div></header>
 <main><section class="page" id="p-home">
 <div class="band"><div class="wrap herogrid"><div>
 <div class="role">Sr. Solution Architect | Sr. Forward Deployment Engineer</div>
@@ -354,6 +424,18 @@ document.querySelectorAll('.journey').forEach(function(j){
   pick(ns.length-1);
 });
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();var t=document.getElementById(b.getAttribute('data-go'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+})();
+
+(function(){
+var c=document.getElementById('net');if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var x=c.getContext('2d'),W,H,N=[],M=Math.min(70,Math.floor(innerWidth/18));
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();addEventListener('resize',size);
+for(var i=0;i<M;i++)N.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});
+function f(){if(document.hidden){requestAnimationFrame(f);return}x.clearRect(0,0,W,H);
+for(var i=0;i<N.length;i++){var a=N[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+ x.fillStyle='rgba(34,211,238,.8)';x.beginPath();x.arc(a.x,a.y,1.6,0,6.3);x.fill();
+ for(var j=i+1;j<N.length;j++){var b=N[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;if(d<19000){x.strokeStyle='rgba(129,140,248,'+(0.45*(1-d/19000))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
+requestAnimationFrame(f)}f();
 })();
 </script>
 </body>
